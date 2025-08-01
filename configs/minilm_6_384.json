@@ -1,0 +1,40 @@
+{
+  "experiment_name": "MiniLM-6-384", 
+  "description": "6-layer 384 hidden dimension MiniLM with teacher assistant (Table 3)",
+  "teacher_model": "bert-base-uncased",
+  "device": "cuda",
+  
+  "student_config": {
+    "vocab_size": 30522,
+    "hidden_size": 384,
+    "num_layers": 6,
+    "num_attention_heads": 12,
+    "intermediate_size": 1536,
+    "max_position_embeddings": 512,
+    "type_vocab_size": 2,
+    "dropout_prob": 0.1,
+    "pad_token_id": 0
+  },
+  
+  "training": {
+    "num_epochs": 5,
+    "learning_rate": 3e-4,
+    "warmup_steps": 4000,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "batch_size": 16,
+    "gradient_accumulation_steps": 64,
+    "effective_batch_size": 1024,
+    "eval_steps": 5000,
+    "save_steps": 10000,
+    "logging_steps": 100,
+    "total_steps": 400000
+  },
+  
+  "paper_targets": {
+    "squad_f1": 72.4,
+    "mnli_accuracy": 82.2,
+    "sst2_accuracy": 91.0,
+    "glue_average": 81.9
+  }
+}

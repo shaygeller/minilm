@@ -1,0 +1,45 @@
+{
+  "experiment_name": "MiniLM-6-768",
+  "description": "6-layer 768 hidden dimension MiniLM (main result from paper Table 2)",
+  "teacher_model": "bert-base-uncased",
+  "device": "cuda",
+  
+  "student_config": {
+    "vocab_size": 30522,
+    "hidden_size": 768,
+    "num_layers": 6,
+    "num_attention_heads": 12,
+    "intermediate_size": 3072,
+    "max_position_embeddings": 512,
+    "type_vocab_size": 2,
+    "dropout_prob": 0.1,
+    "pad_token_id": 0
+  },
+  
+  "training": {
+    "num_epochs": 5,
+    "learning_rate": 5e-4,
+    "warmup_steps": 4000,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "batch_size": 32,
+    "gradient_accumulation_steps": 32,
+    "effective_batch_size": 1024,
+    "eval_steps": 5000,
+    "save_steps": 10000,
+    "logging_steps": 100,
+    "total_steps": 400000
+  },
+  
+  "paper_targets": {
+    "squad_f1": 76.4,
+    "mnli_accuracy": 84.0,
+    "sst2_accuracy": 92.0,
+    "qnli_accuracy": 91.0,
+    "cola_matthews": 49.2,
+    "rte_accuracy": 71.5,
+    "mrpc_f1": 88.4,
+    "qqp_f1": 91.0,
+    "glue_average": 80.4
+  }
+}
